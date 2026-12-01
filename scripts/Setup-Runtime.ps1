@@ -1,7 +1,8 @@
-param([switch]$Capture)
+param([switch]$Capture, [switch]$Unattended)
 # Private runtime installer. Downloads live only in an automatically removed temp folder.
 Add-Type -AssemblyName System.Windows.Forms
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'Runtime-Process.ps1')
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $runtimeRoot = Join-Path $projectRoot '.runtime'
 $logRoot = Join-Path $projectRoot 'logs'
@@ -20,11 +21,11 @@ $button = New-Object System.Windows.Forms.Button
 $button.Text = 'Install'; $button.SetBounds(460,340,150,32)
 $form.Controls.AddRange(@($label,$box,$button))
 function Show-Progress([string]$message) {
+    if ($Unattended) { Write-Host $message; return }
     $box.AppendText($message + [Environment]::NewLine)
     [System.Windows.Forms.Application]::DoEvents()
 }
-$button.Add_Click({
-    $button.Enabled = $false
+function Install-TensorScopeRuntime {
     $taskTemp = Join-Path ([System.IO.Path]::GetTempPath()) ('TensorScope-setup-' + [Guid]::NewGuid())
     New-Item -ItemType Directory -Path $taskTemp | Out-Null
     try {
@@ -51,17 +52,14 @@ $button.Add_Click({
         $arguments = 'pip install --no-cache --no-compile-bytecode --link-mode copy --python "' + $pythonExe + '" --target "' + $target + '" -r "' + (Join-Path $projectRoot $lock) + '"'
         if ($Capture) { $arguments += ' --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match' }
         Show-Progress ('Installing ' + $lock + ' (no persistent download cache)...')
-        $proc = Start-Process -FilePath $uvExe -ArgumentList $arguments -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logRoot 'setup-output.log') -RedirectStandardError (Join-Path $logRoot 'setup-error.log')
-        while (-not $proc.HasExited) { [System.Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 150 }
-        $proc.WaitForExit()
-        if ($proc.ExitCode -ne 0) { throw 'Installation failed. See logs/setup-error.log.' }
+        $pollUi = { if (-not $Unattended) { [System.Windows.Forms.Application]::DoEvents() } }
+        $null = Invoke-RuntimeProcess -FilePath $uvExe -Arguments $arguments -WorkingDirectory $projectRoot -LogPrefix (Join-Path $logRoot 'setup') -OnPoll $pollUi
+        Show-Progress 'Checking installed dependencies...'
+        $checkArgs = '"' + (Join-Path $PSScriptRoot 'check_runtime.py') + '"'
+        if ($Capture) { $checkArgs += ' --capture' }
+        $null = Invoke-RuntimeProcess -FilePath $pythonExe -Arguments $checkArgs -WorkingDirectory $projectRoot -LogPrefix (Join-Path $logRoot 'runtime-check') -OnPoll $pollUi
         Set-Content -LiteralPath (Join-Path $runtimeRoot 'python-path.txt') -Encoding ascii -Value '.runtime/python/pythonw.exe'
         Show-Progress 'Completed. Close this window and open TensorScope.'
-        $label.Text = 'Runtime ready.'
-        $button.Text = 'Completed'
-    } catch {
-        Show-Progress $_.Exception.Message
-        $button.Enabled = $true
     } finally {
         # Resolve and check the exact task-owned temp directory before cleanup.
         $resolvedTemp = [System.IO.Path]::GetFullPath($taskTemp)
@@ -69,6 +67,21 @@ $button.Add_Click({
         if ($resolvedTemp.StartsWith($expectedTempParent, [StringComparison]::OrdinalIgnoreCase) -and ([System.IO.Path]::GetFileName($resolvedTemp)).StartsWith('TensorScope-setup-')) {
             Remove-Item -LiteralPath $resolvedTemp -Recurse -Force -ErrorAction SilentlyContinue
         }
+    }
+}
+if ($Unattended) {
+    try { Install-TensorScopeRuntime; exit 0 } catch { Write-Error $_; exit 1 }
+}
+$button.Add_Click({
+    $button.Enabled = $false
+    try {
+        Install-TensorScopeRuntime
+        $label.Text = 'Runtime ready.'
+        $button.Text = 'Completed'
+    } catch {
+        Show-Progress $_.Exception.Message
+        $label.Text = 'Setup did not complete. See the log above.'
+        $button.Enabled = $true
     }
 })
 [void]$form.ShowDialog()

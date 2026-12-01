@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "issue": "Successful dependency installation was reported as failed by the Windows PowerShell 5.1 installer",
+  "old_behavior_reproduced": {
+    "powershell": "5.1",
+    "child_success": true,
+    "exit_code_observed": null,
+    "reported_failure": true
+  },
+  "fix": [
+    "Own System.Diagnostics.Process until exit code and both streams are collected",
+    "Use the native exit code, not stderr presence, to determine failure",
+    "Import installed dependencies before writing the runtime pointer and reporting success"
+  ],
+  "regression_tests": {
+    "backend_total_passed": 43,
+    "successful_stderr_progress": "passed",
+    "nonzero_exit_7_rejected": "passed",
+    "simultaneous_large_stdout_stderr": "passed"
+  },
+  "clean_install": {
+    "fixture": "Published GitHub ZIP with the three updated installer files, initially without .runtime",
+    "powershell": "5.1",
+    "mode": "viewer",
+    "entry": "Setup-Runtime.ps1 -Unattended (same installation function as the GUI)",
+    "installer_exit_code": 0,
+    "python": "3.11.9 embeddable x64",
+    "dependencies_imported": [
+      "numpy",
+      "fastapi",
+      "uvicorn",
+      "psutil",
+      "pydantic_core"
+    ],
+    "vbs_launcher": "passed",
+    "http_service": "passed",
+    "default_snapshot": "qwen3-06b-block00-preview",
+    "tensors": 295,
+    "raw_8x8_tile_bytes": 256
+  },
+  "capture_self_check": {
+    "scope": "existing private capture runtime",
+    "imports_and_cpu_bf16_matmul": "passed"
+  },
+  "result": "passed"
+}
