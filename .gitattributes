@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Capture files are immutable assets: retain their original bytes and hashes.
+data/** -text
+*.jpg -text
+*.woff2 -text

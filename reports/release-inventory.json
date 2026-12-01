@@ -1,0 +1,38 @@
+{
+  "components": {
+    ".runtime": {
+      "files": 19496,
+      "bytes": 708002464
+    },
+    "data": {
+      "files": 174,
+      "bytes": 314297374
+    },
+    "frontend": {
+      "files": 19,
+      "bytes": 358951
+    },
+    "web": {
+      "files": 5,
+      "bytes": 315515
+    },
+    "scripts": {
+      "files": 7,
+      "bytes": 36025
+    },
+    "tensorscope": {
+      "files": 7,
+      "bytes": 49982
+    },
+    "tests": {
+      "files": 7,
+      "bytes": 34949
+    }
+  },
+  "largest_source_file_bytes": 8388736,
+  "model_weights_included": "Block 00 only",
+  "installation_cache_included": false,
+  "node_modules_included": false,
+  "capture_runtime": "single private CPython environment",
+  "runtime_dependencies": 36
+}

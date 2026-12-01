@@ -1,0 +1,81 @@
+{
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "decoder": {
+    "type": "ByteLevel",
+    "add_prefix_space": false,
+    "trim_offsets": false,
+    "use_regex": false
+  },
+  "cases": [
+    {
+      "text": " Robert Boulter\n\n",
+      "ids": [
+        8397,
+        425,
+        10965,
+        465,
+        271
+      ],
+      "raw": [
+        "ĠRobert",
+        "ĠB",
+        "oul",
+        "ter",
+        "ĊĊ"
+      ],
+      "decoded": " Robert Boulter\n\n"
+    },
+    {
+      "text": "你好，世界！",
+      "ids": [
+        108386,
+        3837,
+        99489,
+        6313
+      ],
+      "raw": [
+        "ä½łå¥½",
+        "ï¼Į",
+        "ä¸ĸçķĮ",
+        "ï¼ģ"
+      ],
+      "decoded": "你好，世界！"
+    },
+    {
+      "text": "中文🙂🚀 café\t\n",
+      "ids": [
+        104811,
+        145080,
+        145836,
+        51950,
+        1572
+      ],
+      "raw": [
+        "ä¸Ńæĸĩ",
+        "ðŁĻĤ",
+        "ðŁļĢ",
+        "ĠcafÃ©",
+        "ĉĊ"
+      ],
+      "decoded": "中文🙂🚀 café\t\n"
+    },
+    {
+      "text": "literal \\n <|im_start|>",
+      "ids": [
+        35785,
+        1124,
+        77,
+        220,
+        151644
+      ],
+      "raw": [
+        "literal",
+        "Ġ\\",
+        "n",
+        "Ġ",
+        "<|im_start|>"
+      ],
+      "decoded": "literal \\n <|im_start|>"
+    }
+  ]
+}

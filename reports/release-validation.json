@@ -1,0 +1,370 @@
+{
+  "release": "0.3.0",
+  "date": "2026-12-01",
+  "backend_tests": 40,
+  "frontend_tests": 20,
+  "typescript_build": "passed",
+  "gui": [
+    "preview loaded",
+    "local model imported with SHA256 verification",
+    "1024-token full capture completed",
+    "full snapshot opened and Block 27 selected"
+  ],
+  "full_capture": {
+    "full_logits_bitwise_equal": true,
+    "replayed_block_bitwise_equal": null,
+    "replayed_block": null,
+    "logits_max_abs_error": 0.0,
+    "reference_forward_s": 2.3858770999358967,
+    "attention_checks": [
+      {
+        "block": 0,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 4.76837158203125e-07
+      },
+      {
+        "block": 1,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 5.960464477539062e-07
+      },
+      {
+        "block": 2,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 6.556510925292969e-07
+      },
+      {
+        "block": 3,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0728836059570312e-06
+      },
+      {
+        "block": 4,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 5,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.1920928955078125e-06
+      },
+      {
+        "block": 6,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 7,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 8,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0728836059570312e-06
+      },
+      {
+        "block": 9,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0132789611816406e-06
+      },
+      {
+        "block": 10,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 7.748603820800781e-07
+      },
+      {
+        "block": 11,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 12,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 8.344650268554688e-07
+      },
+      {
+        "block": 13,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 14,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0728836059570312e-06
+      },
+      {
+        "block": 15,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 7.748603820800781e-07
+      },
+      {
+        "block": 16,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.1324882507324219e-06
+      },
+      {
+        "block": 17,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 8.344650268554688e-07
+      },
+      {
+        "block": 18,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 19,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0132789611816406e-06
+      },
+      {
+        "block": 20,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0728836059570312e-06
+      },
+      {
+        "block": 21,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 22,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0132789611816406e-06
+      },
+      {
+        "block": 23,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0728836059570312e-06
+      },
+      {
+        "block": 24,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0728836059570312e-06
+      },
+      {
+        "block": 25,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 9.5367431640625e-07
+      },
+      {
+        "block": 26,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.0132789611816406e-06
+      },
+      {
+        "block": 27,
+        "attention_bitwise_equal": true,
+        "fp32_softmax_row_sum_max_error": 1.2516975402832031e-06
+      }
+    ],
+    "tokens": 1024,
+    "batch": 1,
+    "dtype": "bfloat16",
+    "capture_forward_s": 33.41671399993356,
+    "wall_s": 38.918489999952726,
+    "peak_rss_mib": 2308.7,
+    "unique_parameters": 596049920,
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.6",
+    "backend": "CPU eager; 4 intra-op threads; no autocast; use_cache=False",
+    "scope": "semantic operator tensors, not CPU kernel-internal accumulators or scratch buffers",
+    "matches_next_input_checkpoint": null,
+    "capture_code_sha256": "e5a12c40e7be3c2fea5745c2efc9a0e51539a67fd1356e41f48072ea135d346f"
+  },
+  "full_snapshot_audit": {
+    "snapshot": "qwen3-20261201-174947-9f9320",
+    "tensor_headers_and_views_verified": 8136,
+    "unique_parameters": 596049920,
+    "all_head_weight_offsets_verified": 1344,
+    "softmax_fp32_to_bf16_and_mask_verified_heads": 28,
+    "sha256_verified_files": 4523,
+    "raw_referenced_files": 4523,
+    "torch_imported": false,
+    "process_rss_mib": 59.7,
+    "elapsed_s": 20.3,
+    "result": "passed"
+  },
+  "fresh_install": {
+    "python": "3.11.9 embeddable x64",
+    "viewer_packages": 14,
+    "capture_packages": 36,
+    "install_sources": [
+      "python.org",
+      "pypi.org",
+      "download.pytorch.org"
+    ],
+    "viewer_imports_torch": false,
+    "checkpoint_capture": {
+      "full_logits_bitwise_equal": true,
+      "replayed_block_bitwise_equal": null,
+      "replayed_block": null,
+      "logits_max_abs_error": 0.0,
+      "reference_forward_s": 0.12470350007060915,
+      "attention_checks": [
+        {
+          "block": 0,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 1,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 2,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 2.384185791015625e-07
+        },
+        {
+          "block": 3,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 4,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.76837158203125e-07
+        },
+        {
+          "block": 5,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 6,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 7,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 2.980232238769531e-07
+        },
+        {
+          "block": 8,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.172325134277344e-07
+        },
+        {
+          "block": 9,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 10,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 2.980232238769531e-07
+        },
+        {
+          "block": 11,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 12,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 2.980232238769531e-07
+        },
+        {
+          "block": 13,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 14,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 15,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 16,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.76837158203125e-07
+        },
+        {
+          "block": 17,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.76837158203125e-07
+        },
+        {
+          "block": 18,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 19,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.76837158203125e-07
+        },
+        {
+          "block": 20,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 21,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.172325134277344e-07
+        },
+        {
+          "block": 22,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 23,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 24,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        },
+        {
+          "block": 25,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.172325134277344e-07
+        },
+        {
+          "block": 26,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 4.76837158203125e-07
+        },
+        {
+          "block": 27,
+          "attention_bitwise_equal": true,
+          "fp32_softmax_row_sum_max_error": 3.5762786865234375e-07
+        }
+      ],
+      "tokens": 32,
+      "batch": 1,
+      "dtype": "bfloat16",
+      "capture_forward_s": 0.9108197999885306,
+      "wall_s": 4.1310721999034286,
+      "peak_rss_mib": 1508.3,
+      "unique_parameters": 596049920,
+      "torch": "2.9.1+cpu",
+      "transformers": "4.57.6",
+      "backend": "CPU eager; 4 intra-op threads; no autocast; use_cache=False",
+      "scope": "semantic operator tensors, not CPU kernel-internal accumulators or scratch buffers",
+      "matches_next_input_checkpoint": null,
+      "capture_code_sha256": "40f344dd71d6430475c1aa35bedc82baf9868fe1964585025bbe6ce82f6fa1e8"
+    },
+    "entrypoint_import": "passed with embeddable CPython after using absolute package import"
+  },
+  "distribution": "Only the Block 00 preview and fixed test split are distributed. Generated validation snapshots and model copies are archived separately.",
+  "windows_launcher": "passed via Windows Script Host; ReadLine handles runtime pointer newlines",
+  "post_packaging_default": {
+    "snapshot": "qwen3-06b-block00-preview",
+    "tensors": 295,
+    "model_ready": false,
+    "missing_layer_gui": "import complete model / return to Block 00"
+  }
+}

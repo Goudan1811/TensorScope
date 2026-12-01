@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "frontend_cache_mib": 128,
+  "backend_cache_mib": 256,
+  "disk_cache_gib": 4,
+  "tile_size": 256,
+  "max_plot_pixels": 1048576,
+  "default_demo": {
+    "model": "Qwen/Qwen3-0.6B",
+    "tokens": 1024,
+    "batch": 1,
+    "capture_mode": "preview",
+    "compute_dtype": "bfloat16",
+    "status": "ready",
+    "snapshot": "qwen3-06b-block00-preview",
+    "dataset": "Salesforce/wikitext / wikitext-2-raw-v1 / test",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "preview_layers": [
+      0
+    ]
+  },
+  "disk_cache_status": "reserved_not_implemented"
+}

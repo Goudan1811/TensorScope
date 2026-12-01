@@ -1,0 +1,13 @@
+{
+  "snapshot": "qwen3-06b-block00-preview",
+  "tensor_headers_and_views_verified": 295,
+  "unique_parameters": 15730944,
+  "all_head_weight_offsets_verified": 48,
+  "softmax_fp32_to_bf16_and_mask_verified_heads": 1,
+  "sha256_verified_files": 166,
+  "raw_referenced_files": 166,
+  "torch_imported": false,
+  "process_rss_mib": 37.8,
+  "elapsed_s": 0.75,
+  "result": "passed"
+}

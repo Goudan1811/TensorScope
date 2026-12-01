@@ -1,0 +1,11 @@
+{
+  "repo_id": "Salesforce/wikitext",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "config": "wikitext-2-raw-v1",
+  "split": "test",
+  "file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+  "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "size": 732610,
+  "readme_sha256": "d5aabf145d341366745ac703b5844c442c143943b6c77929481395c822b1c28c",
+  "usage": "fixed demonstration input; not calibration or benchmark evaluation"
+}
